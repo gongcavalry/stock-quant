@@ -1,0 +1,38 @@
+provider:
+  class: LocalProvider
+  module_path: qlib.data.data
+  kwargs:
+    region: cn
+    remote: false
+
+expression:
+  provider:
+    class: LocalProvider
+    module_path: qlib.data.data
+
+task:
+  module_path: qlib.workflow
+  kwargs:
+    experiment:
+      name: qlib_exp
+      provider: mlflow
+
+market:
+  cn_stock:
+    market: csi300
+    instruments: instruments/csi300.txt
+  hk_stock:
+    market: hsi
+    instruments: instruments/hsi.txt
+
+dataset:
+  class: DatasetH
+  module_path: qlib.data.dataset
+  kwargs:
+    handler:
+      class: Alpha158
+      module_path: qlib.contrib.data.handler
+    segments:
+      train: ["2010-01-01", "2018-12-31"]
+      valid: ["2019-01-01", "2020-12-31"]
+      test: ["2021-01-01", "2022-12-31"]
